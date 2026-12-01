@@ -6,9 +6,10 @@ services:
       - .:/app
     ports:
       - "3000:3000"
+    env_file:
+      - .env
     environment:
-      - DATABASE_URL=postgres://postgres:postgres@db:5432/nemoint
-      - NODE_ENV=development
+      - DATABASE_URL="postgresql://postgres:postgres@db:5432/nemoint"
     command: bun dev
     depends_on:
       - db
