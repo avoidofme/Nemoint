@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
+import { SmoothScroll } from "@/components/lenis";
+
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 
@@ -28,7 +30,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body>
         <Navbar />
-        <div className="min-h-[calc(100svh-6rem)] flex flex-col">{children}</div>
+        <SmoothScroll>
+          <div className="min-h-[calc(100svh-6rem)] flex flex-col">
+            {children}
+          </div>
+        </SmoothScroll>
         <Footer />
       </body>
     </html>
