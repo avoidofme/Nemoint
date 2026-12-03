@@ -5,23 +5,12 @@ import {
   integer,
   timestamp,
 } from "drizzle-orm/pg-core";
-
-export const users = table("users", {
-  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
-  name: text("name").notNull(),
-  username: text("username").notNull().unique(),
-  email: text("email").notNull().unique(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at")
-    .defaultNow()
-    .notNull()
-    .$onUpdate(() => new Date()),
-});
+import { user } from "./auth-schema";
 
 export const posts = table("posts", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
-  ownerId: integer("owner_id")
-    .references(() => users.id)
+  ownerId: text("owner_id")
+    .references(() => user.id, { onDelete: "cascade" })
     .notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
@@ -33,10 +22,10 @@ export const posts = table("posts", {
 export const comments = table("comments", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
   postId: integer("post_id")
-    .references(() => posts.id)
+    .references(() => posts.id, { onDelete: "cascade" })
     .notNull(),
-  authorId: integer("author_id")
-    .references(() => users.id)
+  authorId: text("author_id")
+    .references(() => user.id, { onDelete: "cascade" })
     .notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
@@ -45,23 +34,18 @@ export const comments = table("comments", {
     .$onUpdate(() => new Date()),
 });
 
-export const usersRelations = relations(users, ({ many }) => ({
-  posts: many(posts),
-  comments: many(comments),
-}));
-
 export const postsRelations = relations(posts, ({ one, many }) => ({
-  owner: one(users, {
+  owner: one(user, {
     fields: [posts.ownerId],
-    references: [users.id],
+    references: [user.id],
   }),
   comments: many(comments),
 }));
 
 export const commentsRelations = relations(comments, ({ one }) => ({
-  author: one(users, {
+  author: one(user, {
     fields: [comments.authorId],
-    references: [users.id],
+    references: [user.id],
   }),
   post: one(posts, {
     fields: [comments.postId],
