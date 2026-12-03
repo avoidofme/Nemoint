@@ -4,13 +4,15 @@ services:
     working_dir: /app
     volumes:
       - .:/app
+      - /app/node_modules
+      - /app/.next
     ports:
       - "3000:3000"
     env_file:
       - .env
     environment:
-      - DATABASE_URL="postgresql://postgres:postgres@db:5432/nemoint"
-    command: bun dev
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/nemoint
+    command: sh -c "bun install --cache-dir=/tmp/bun-cache && bun dev"
     depends_on:
       - db
 
