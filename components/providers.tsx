@@ -4,7 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 //import { useTheme } from "next-themes";
-import type { ReactNode } from "react";
+import { use, type ReactNode } from "react";
 /*
 import { apiKeyPlugin } from "@/lib/auth/api-key-plugin"
 import { deleteUserPlugin } from "@/lib/auth/delete-user-plugin"

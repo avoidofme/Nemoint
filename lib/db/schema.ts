@@ -34,6 +34,29 @@ export const comments = table("comments", {
     .$onUpdate(() => new Date()),
 });
 
+export const collection = table("collection", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  userId: text("user_id")
+    .references(() => user.id, { onDelete: "cascade" })
+    .notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .notNull()
+    .$onUpdate(() => new Date()),
+});
+
+export const pulls = table("pulls", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  collectionId: integer("collection_id")
+    .references(() => collection.id, {
+      onDelete: "cascade",
+    })
+    .notNull(),
+  value: integer("value").notNull(),
+  pulledAt: timestamp("pulled_at").defaultNow().notNull(),
+});
+
 export const postsRelations = relations(posts, ({ one, many }) => ({
   owner: one(user, {
     fields: [posts.ownerId],

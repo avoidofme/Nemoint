@@ -9,6 +9,7 @@ import { Footer } from "@/components/footer";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Providers } from "@/components/providers";
+import { Suspense } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,20 +30,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`dark ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`dark ${geistSans.variable} ${geistMono.variable} max-w-screen h-full antialiased`}
     >
       <body>
-        <Providers>
-          <Navbar />
-          <SmoothScroll>
-            <TooltipProvider>
-              <div className="min-h-[calc(100svh-6rem)] flex flex-col">
-                {children}
-              </div>
-            </TooltipProvider>
-          </SmoothScroll>
-          <Footer />
-        </Providers>
+        <Suspense fallback="loading...">
+          <Providers>
+            <Navbar />
+            <SmoothScroll>
+              <TooltipProvider>
+                <div className="min-h-[calc(100svh-6rem)] flex flex-col">
+                  {children}
+                </div>
+              </TooltipProvider>
+            </SmoothScroll>
+            <Footer showJump={true} />
+          </Providers>
+        </Suspense>
       </body>
     </html>
   );
